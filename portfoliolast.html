@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishnupriya B · Ascension Log</title>
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: url('https://th.bing.com/th/id/OIP.mi3I921MpzN4A3IDCXghfQHaHa?w=173&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Lato', sans-serif;
+      color: #2c2c2c;
+      line-height: 1.6;
+      /* make sure sparks are visible on dark areas */
+    }
+
+    .portfolio {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 40px 40px 0 0;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: #b68b40;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, #add8e6);
+      border-radius: 2px;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+    }
+
+    /* ===== TOGGLE BUTTON (always visible) ===== */
+    .nav-toggle {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      background: #d4af37;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 1001;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: background 0.2s, transform 0.2s;
+      border: 2px solid #fff3dd;
+    }
+
+    .nav-toggle:hover {
+      background: #b68b40;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    /* ===== SIDE NAVIGATION (hidden by default) ===== */
+    .side-nav {
+      position: fixed;
+      left: 90px;               /* sits to the right of the toggle button */
+      top: 50%;
+      transform: translateY(-50%) translateX(-30px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+      padding: 1rem 0.5rem;
+      box-shadow: 0 15px 35px rgba(212,175,55,0.3);
+      border: 1px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .side-nav.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .side-nav a {
+      color: #b68b40;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: 40px;
+      transition: 0.2s;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .side-nav a:hover {
+      background: #d4af37;
+      color: white;
+    }
+
+    .side-nav a i {
+      font-size: 1.4rem;
+      width: 1.8rem;
+      text-align: center;
+    }
+
+    .side-nav .nav-label {
+      font-size: 0.95rem;
+    }
+
+    /* on small screens move both button and nav to bottom */
+    @media (max-width: 700px) {
+      .nav-toggle {
+        top: auto;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .nav-toggle:hover {
+        transform: translateX(-50%) scale(1.08);
+      }
+
+      .side-nav {
+        top: auto;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        flex-direction: row;
+        border-radius: 60px;
+        padding: 0.6rem 1.2rem;
+        gap: 0.8rem;
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .side-nav.visible {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .side-nav .nav-label {
+        display: none; /* keep icons only on mobile */
+      }
+    }
+
+    /* ===== MAGICAL SPARKS ===== */
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      opacity: 1;
+      animation: sparkFloat 0.9s ease-out forwards;
+      filter: blur(1px);
+    }
+
+    @keyframes sparkFloat {
+      0% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.2) translateY(-40px) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed #d4af37;
+    }
+    .name-title h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2c2c2c;
+    }
+    .name-title p {
+      font-size: 1.2rem;
+      color: #5f5f5f;
+    }
+    .contact-info i {
+      color: #d4af37;
+      margin-right: 0.5rem;
+      width: 1.2rem;
+    }
+    .contact-info a {
+      color: #2c2c2c;
+      text-decoration: none;
+      border-bottom: 1px dotted #add8e6;
+    }
+    .contact-info a:hover {
+      color: #d4af37;
+    }
+    .contact-info div {
+      margin: 0.3rem 0;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .angel-wrapper {
+      flex: 0 0 160px;
+      display: flex;
+      justify-content: center;
+    }
+    .angel {
+      width: 140px;
+      height: 160px;
+      animation: float 4s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .angel img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .about-text {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px -10px rgba(212,175,55,0.2);
+      border: 1px solid #fff5e0;
+    }
+
+    /* ===== EDUCATION (books) ===== */
+    .bookshelf {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .book {
+      background: white;
+      width: 260px;
+      padding: 1.5rem 1.2rem;
+      border-radius: 10px 2px 10px 2px;
+      box-shadow: 8px 8px 0 #f0e5d5, 12px 12px 20px rgba(0,0,0,0.05);
+      border-left: 5px solid #d4af37;
+      position: relative;
+      transform: rotate(0.5deg);
+      transition: all 0.2s;
+    }
+    .book:hover {
+      transform: rotate(0deg) translateY(-5px);
+      box-shadow: 8px 8px 0 #d4af37, 12px 12px 25px rgba(0,0,0,0.1);
+    }
+    .book h3 {
+      font-size: 1.4rem;
+      border-bottom: 1px dashed #add8e6;
+      padding-bottom: 0.5rem;
+    }
+    .book .degree {
+      font-weight: 700;
+      color: #b68b40;
+    }
+    .book .detail {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .book::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, transparent 50%, #f8f0e0 50%);
+      pointer-events: none;
+    }
+
+    /* ===== MAGIC WAND SKILLS ===== */
+    .magic-area {
+      background: rgba(173,216,230,0.1);
+      border-radius: 40px;
+      padding: 2rem 1.5rem;
+      border: 2px solid #fff0cf;
+    }
+    .wand-holder {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .angel-mini {
+      width: 80px;
+      height: 80px;
+    }
+    .angel-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .wand-icon {
+      font-size: 4rem;
+      color: #d4af37;
+      cursor: pointer;
+      transition: transform 0.2s;
+      filter: drop-shadow(0 0 5px #ffd966);
+    }
+    .wand-icon.swinging {
+      animation: swing 0.4s ease-in-out 2;
+    }
+    @keyframes swing {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-25deg); }
+      75% { transform: rotate(25deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .skill-set {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .skill-category {
+      flex: 1 1 250px;
+      background: rgba(255,255,255,0.7);
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(212,175,55,0.15);
+      border: 1px solid white;
+      transition: all 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+    .skill-category.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .skill-category h3 {
+      margin-bottom: 1rem;
+      color: #2c2c2c;
+    }
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .skill-tag {
+      background: linear-gradient(145deg, #fff9e6, #fff);
+      border: 1px solid #d4af37;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #5f4c2b;
+      box-shadow: 0 3px 8px #fff0d0;
+    }
+
+    /* ===== PROJECTS ===== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: white;
+      padding: 1.8rem 1.2rem;
+      border-radius: 24px 8px 24px 8px;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+      border-left: 4px solid #add8e6;
+      transition: 0.2s;
+    }
+    .project-card:hover {
+      border-left-color: #d4af37;
+      transform: scale(1.02);
+    }
+    .project-card h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    /* ===== TOOLS ARSENAL ===== */
+    .arsenal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .tool-bar-item {
+      background: white;
+      padding: 1.2rem 1rem;
+      border-radius: 20px;
+      box-shadow: 0 8px 0 #e0d0b0;
+      border: 2px solid #f5e1c0;
+      transition: 0.1s linear;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .tool-bar-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 0 #d4af37;
+    }
+    .tool-bar-item i {
+      color: #d4af37;
+      font-size: 1.8rem;
+      width: 2.2rem;
+      text-align: center;
+    }
+    .tool-bar-item span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #5f4c2b;
+    }
+
+    /* ===== ACHIEVEMENTS & HOBBIES ===== */
+    .award-hobby {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .award-card, .hobby-card {
+      background: #fffcf7;
+      padding: 1.5rem;
+      border-radius: 20px;
+      flex: 1 1 200px;
+      border: 1px solid #ffe9c4;
+    }
+    .award-card i, .hobby-card i {
+      color: #d4af37;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== CONTACT & CHAT ===== */
+    .contact-chat {
+      background: #faf6f0;
+      border-radius: 40px;
+      padding: 2rem;
+      border: 2px solid #fff3dd;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .contact-item {
+      flex: 1;
+      font-size: 1.1rem;
+    }
+    .chat-box {
+      background: white;
+      border-radius: 30px;
+      padding: 1.5rem;
+    }
+    .chat-log {
+      height: 150px;
+      overflow-y: auto;
+      border: 1px solid #d4af37;
+      padding: 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      background: #fffefc;
+    }
+    .chat-message {
+      margin: 0.3rem 0;
+    }
+    .chat-message.user {
+      text-align: right;
+      color: #2c5f8a;
+    }
+    .chat-message.bot {
+      text-align: left;
+      color: #b68b40;
+    }
+    .chat-input-area {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.8rem;
+      border: 1px solid #d4af37;
+      border-radius: 40px;
+      outline: none;
+    }
+    .chat-input-area button {
+      background: #d4af37;
+      border: none;
+      padding: 0 1.5rem;
+      border-radius: 40px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chat-input-area button:hover {
+      background: #b68b40;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .header { flex-direction: column; align-items: start; }
+      .about-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toggle button (arrow) -->
+  <div class="nav-toggle" id="navToggle">
+    <i class="fas fa-chevron-right" id="toggleIcon"></i>
+  </div>
+
+  <!-- Hidden side navigation (revealed on toggle) -->
+  <div class="side-nav" id="sideNav">
+    <a href="#home"><i class="fas fa-home"></i><span class="nav-label">Home</span></a>
+    <a href="#about"><i class="fas fa-user-astronaut"></i><span class="nav-label">About</span></a>
+    <a href="#education"><i class="fas fa-book-open"></i><span class="nav-label">Education</span></a>
+    <a href="#skills"><i class="fas fa-magic"></i><span class="nav-label">Skills</span></a>
+    <a href="#projects"><i class="fas fa-flask"></i><span class="nav-label">Projects</span></a>
+    <a href="#tools"><i class="fas fa-tools"></i><span class="nav-label">Tools</span></a>
+    <a href="#achievements"><i class="fas fa-medal"></i><span class="nav-label">Honors</span></a>
+    <a href="#contact"><i class="fas fa-envelope"></i><span class="nav-label">Contact</span></a>
+  </div>
+
+  <div class="portfolio">
+    <!-- HEADER with home id -->
+    <header class="header" id="home">
+      <div class="name-title">
+        <h1>VISHNUPRIYA B</h1>
+        <p>Electronics & Communication Engineer · Embedded & IoT Enthusiast</p>
+      </div>
+      <div class="contact-info">
+        <div><i class="fas fa-map-marker-alt"></i> Kumbakonam, Tamil Nadu</div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:bmvpriya@gmail.com">bmvpriya@gmail.com</a></div>
+        <div><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/vishnupriya-babu-983402282" target="_blank">vishnupriya-babu-983402282</a></div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2>Ascension Log</h2>
+      <div class="about-container">
+        <div class="angel-wrapper">
+          <div class="angel">
+            <img src="https://th.bing.com/th/id/OIP.-LNyVzk4N0RTFAcq_5XLMQAAAA?w=148&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Vishnupriya Angel">
+          </div>
+        </div>
+        <div class="about-text">
+          <p><strong>Highly motivated</strong> Electronics and Communication Engineering student with strong academic performance (CGPA: 8.39) and a deep interest in Embedded Systems, IoT, VLSI, and Aerospace Technology. Passionate about defense technology and communication systems, with hands-on experience in simulation tools and system-level project design. <span style="color:#d4af37;">Gold Medalist</span> at national-level defense camp, demonstrating leadership, discipline, and technical curiosity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <h2>Wisdom Tomes</h2>
+      <div class="bookshelf">
+        <div class="book">
+          <h3>B.E. ECE</h3>
+          <div class="degree">Government College of Engineering, Salem</div>
+          <div class="detail">CGPA: 8.39 (till 5th sem) · 2023 – Present</div>
+        </div>
+        <div class="book">
+          <h3>HSC</h3>
+          <div class="degree">St. Anne's Matriculation School</div>
+          <div class="detail">Score: 94% · 2022 – 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <h2>Magical Skills</h2>
+      <div class="magic-area">
+        <div class="wand-holder">
+          <div class="angel-mini">
+            <img src="https://th.bing.com/th/id/OIP.-LNyVzk4N0RTFAcq_5XLMQAAAA?w=148&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Mini Angel">
+          </div>
+          <div class="wand-icon" id="magicWand">
+            <i class="fas fa-magic"></i>
+          </div>
+          <span style="color:#b68b40;"><i>click the wand to reveal skills</i></span>
+        </div>
+
+        <div class="skill-set">
+          <div id="techSkills" class="skill-category">
+            <h3>🔮 Technical Magic</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Embedded Systems</span>
+              <span class="skill-tag">IoT</span>
+              <span class="skill-tag">VLSI Fundamentals</span>
+              <span class="skill-tag">Digital/Analog Comm</span>
+              <span class="skill-tag">Circuit Simulation</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">C Programming</span>
+              <span class="skill-tag">Tinkercad</span>
+              <span class="skill-tag">PyCharm</span>
+              <span class="skill-tag">LTspice</span>
+              <span class="skill-tag">Quartus Prime</span>
+              <span class="skill-tag">Cadence</span>
+              <span class="skill-tag">Aerodynamics</span>
+              <span class="skill-tag">Virus SW 80 aircraft</span>
+            </div>
+          </div>
+          <div id="profSkills" class="skill-category">
+            <h3>✨ Professional Magic</h3>
+            <div class="skill-items">
+              <span class="skill-tag">Communication</span>
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Leadership</span>
+              <span class="skill-tag">Analytical Thinking</span>
+              <span class="skill-tag">Project Planning</span>
+              <span class="skill-tag">Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <h2>Enchanted Projects</h2>
+      <div class="project-grid">
+        <div class="project-card">
+          <h3>Emergency Deployable Communication Node</h3>
+          <p>Rapid-deployment communication system for disaster-response scenarios, ensuring connectivity in critical conditions.</p>
+        </div>
+        <div class="project-card">
+          <h3>Perpetual Energy Recovery System (Piezoelectric)</h3>
+          <p>Conceptual energy-harvesting system converting mechanical vibrations into electrical energy.</p>
+        </div>
+        <div class="project-card">
+          <h3>Offline Shopping AI Application</h3>
+          <p>AI-based offline shopping assistant with product/review integration and intelligent navigation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section" id="tools">
+      <h2>Arsenal of Tools</h2>
+      <div class="arsenal-grid">
+        <div class="tool-bar-item">
+          <i class="fas fa-microchip"></i>
+          <span>Tinkercad</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-code"></i>
+          <span>PyCharm</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-chart-line"></i>
+          <span>LTspice</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-cog"></i>
+          <span>Quartus Prime</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-draw-polygon"></i>
+          <span>Cadence</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-robot"></i>
+          <span>Embedded C</span>
+        </div>
+        <div class="tool-bar-item">
+          <i class="fas fa-wifi"></i>
+          <span>IoT Tools</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & HOBBIES -->
+    <section class="section" id="achievements">
+      <h2>Honors & Whimsy</h2>
+      <div class="award-hobby">
+        <div class="award-card">
+          <i class="fas fa-medal"></i>
+          <h3>Gold Medalist</h3>
+          <p>All India Vayu Sainik Camp – national-level defense camp for leadership & endurance.</p>
+        </div>
+        <div class="hobby-card">
+          <i class="fas fa-headphones-alt"></i>
+          <h3>Audiobooks</h3>
+          <p>Self-development & technical subjects</p>
+        </div>
+        <div class="hobby-card">
+          <i class="fas fa-dumbbell"></i>
+          <h3>Fitness</h3>
+          <p>Regular workouts & physical training</p>
+        </div>
+        <div class="hobby-card">
+          <i class="fas fa-rocket"></i>
+          <h3>Aerospace Research</h3>
+          <p>Defense tech & aircraft systems (Virus SW 80)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CHAT -->
+    <section class="section contact-chat" id="contact">
+      <h2>Reach the Divine</h2>
+      <div class="contact-row">
+        <div class="contact-item"><i class="fas fa-envelope-open-text"></i> bmvpriya@gmail.com</div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i> /vishnupriya-babu-983402282</div>
+      </div>
+
+      <!-- Chatbot -->
+      <div class="chat-box">
+        <div class="chat-log" id="chatLog">
+          <div class="chat-message bot">✨ I'm the celestial chronicler. Ask me about Vishnupriya—her name, native, age, education, hobbies, projects, or skills!</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="e.g., What is her age?">
+          <button id="sendChat">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2025 Vishnupriya B — crafted with stardust</footer>
+  </div>
+
+  <script>
+    (function() {
+      // ---- Magic wand skill reveal ----
+      const wand = document.getElementById('magicWand');
+      const techDiv = document.getElementById('techSkills');
+      const profDiv = document.getElementById('profSkills');
+      let step = 0;
+
+      techDiv.classList.remove('visible');
+      profDiv.classList.remove('visible');
+
+      wand.addEventListener('click', function() {
+        wand.classList.add('swinging');
+        setTimeout(() => wand.classList.remove('swinging'), 400);
+
+        if (step === 0) {
+          techDiv.classList.add('visible');
+          profDiv.classList.add('visible');
+          step = 1;
+        } else {
+          techDiv.classList.remove('visible');
+          profDiv.classList.remove('visible');
+          step = 0;
+        }
+      });
+
+      // ---- Enhanced Chatbot ----
+      const chatLog = document.getElementById('chatLog');
+      const chatInput = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendChat');
+
+      function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('chat-message', sender);
+        msgDiv.textContent = (sender === 'user' ? '👤 ' : '✨ ') + text;
+        chatLog.appendChild(msgDiv);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function botResponse(userMsg) {
+        const lower = userMsg.toLowerCase();
+
+        if (lower.includes('name') || lower.includes('who are you') || lower.includes('introduce')) {
+          return "My name is Vishnupriya B, an Electronics and Communication Engineering student.";
+        }
+        if (lower.includes('native') || lower.includes('from') || lower.includes('hometown')) {
+          return "I'm from Kumbakonam, Tamil Nadu, India.";
+        }
+        if (lower.includes('age') || lower.includes('how old')) {
+          return "I am 22 years old.";
+        }
+        if (lower.includes('student') || lower.includes('study') || lower.includes('college')) {
+          return "Yes, I'm a student pursuing B.E. in Electronics and Communication Engineering at Government College of Engineering, Salem. My current CGPA is 8.39.";
+        }
+        if (lower.includes('education') || lower.includes('qualification') || lower.includes('academic')) {
+          return "I completed my HSC in 2022-2023 with 94% from St. Anne's Matriculation School. Currently I'm in my 3rd year of B.E. ECE at Government College of Engineering, Salem (CGPA 8.39).";
+        }
+        if (lower.includes('hobby') || lower.includes('hobbies') || lower.includes('free time')) {
+          return "My hobbies include listening to audiobooks (especially self-development and technical subjects) and working out regularly to stay fit.";
+        }
+        if (lower.includes('project')) {
+          return "I've worked on three main projects: 1) Emergency Deployable Communication Node, 2) Perpetual Energy Recovery System using Piezoelectric Technology, and 3) Offline Shopping AI Application. You can see details in the 'Enchanted Projects' section.";
+        }
+        const skillsTech = "Technical skills: Embedded Systems, IoT, VLSI, Comm, Python, C, Tinkercad, PyCharm, LTspice, Quartus, Cadence, Aerodynamics, Virus SW 80.";
+        const skillsProf = "Professional skills: Communication, Teamwork, Leadership, Analytical, Project Planning, Adaptability.";
+        if (lower.includes('technical') || (lower.includes('skill') && lower.includes('tech'))) {
+          return skillsTech;
+        }
+        if (lower.includes('professional') || (lower.includes('skill') && lower.includes('prof'))) {
+          return skillsProf;
+        }
+        if (lower.includes('skill')) {
+          return `I have both technical and professional skills. Ask about "technical skills" or "professional skills".`;
+        }
+        return "I can tell you about Vishnupriya's name, native, age, education, hobbies, projects, or skills. What would you like to know?";
+      }
+
+      sendBtn.addEventListener('click', function() {
+        const msg = chatInput.value.trim();
+        if (msg === '') return;
+        addMessage(msg, 'user');
+        chatInput.value = '';
+        const reply = botResponse(msg);
+        setTimeout(() => addMessage(reply, 'bot'), 300);
+      });
+
+      chatInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendBtn.click();
+      });
+
+      // ---- Toggle navigation (arrow) ----
+      const navToggle = document.getElementById('navToggle');
+      const sideNav = document.getElementById('sideNav');
+      const toggleIcon = document.getElementById('toggleIcon');
+
+      navToggle.addEventListener('click', function() {
+        sideNav.classList.toggle('visible');
+        if (sideNav.classList.contains('visible')) {
+          toggleIcon.classList.remove('fa-chevron-right');
+          toggleIcon.classList.add('fa-chevron-left');
+        } else {
+          toggleIcon.classList.remove('fa-chevron-left');
+          toggleIcon.classList.add('fa-chevron-right');
+        }
+      });
+
+      // close nav when a link is clicked (optional)
+      const navLinks = document.querySelectorAll('.side-nav a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          sideNav.classList.remove('visible');
+          toggleIcon.classList.remove('fa-chevron-left');
+          toggleIcon.classList.add('fa-chevron-right');
+        });
+      });
+
+      // ---- MAGICAL SPARKS on cursor move ----
+      let lastSpark = 0;
+      const sparkInterval = 35; // ms between sparks
+      const colors = ['#ffd700', '#ffb347', '#add8e6', '#fffacd', '#ffa07a', '#e0b0ff'];
+
+      document.addEventListener('mousemove', (e) => {
+        const now = Date.now();
+        if (now - lastSpark < sparkInterval) return;
+        lastSpark = now;
+
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+
+        // random size between 5px and 12px
+        const size = Math.random() * 7 + 5;
+        spark.style.width = size + 'px';
+        spark.style.height = size + 'px';
+
+        // random color from palette
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.background = color;
+        spark.style.boxShadow = `0 0 12px ${color}, 0 0 24px ${color}`;
+
+        // position at cursor
+        spark.style.left = e.clientX + 'px';
+        spark.style.top = e.clientY + 'px';
+
+        document.body.appendChild(spark);
+
+        // remove after animation completes (0.9s)
+        setTimeout(() => {
+          if (spark.parentNode) spark.remove();
+        }, 900);
+      });
+
+    })();
+  </script>
+</body>
+</html>
